@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iced Coffee Order App</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Iced Coffee Order Placing App</h1>
+
+    <section class="card form-card">
+      <h2>Create Drink</h2>
+      <label>Customer Name
+        <input id="customerName" type="text" placeholder="Optional" />
+      </label>
+
+      <label>Coffee Type
+        <select id="coffeeType">
+          {% for coffee in coffee_types %}
+          <option value="{{ coffee }}">{{ coffee }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <div class="grid">
+        <label>Milk (%)
+          <input id="milk" type="range" min="0" max="100" value="30" />
+          <small><span id="milkValue">30</span>%</small>
+        </label>
+
+        <label>Sugar (tsp)
+          <input id="sugar" type="range" min="0" max="10" value="2" />
+          <small><span id="sugarValue">2</span> tsp</small>
+        </label>
+
+        <label>Ice (%)
+          <input id="ice" type="range" min="0" max="100" value="60" />
+          <small><span id="iceValue">60</span>%</small>
+        </label>
+
+        <label>Quantity
+          <input id="quantity" type="number" min="1" value="1" />
+        </label>
+      </div>
+
+      <label>Unit Price ($)
+        <input id="unitPrice" type="number" min="1" step="0.1" value="4.5" />
+      </label>
+
+      <button id="addToCartBtn" type="button">Add to Cart</button>
+    </section>
+
+    <section class="card cart-card">
+      <h2>Cart</h2>
+      <ul id="cartItems"></ul>
+      <p class="total">Total: $<span id="cartTotal">0.00</span></p>
+      <button id="placeOrderBtn" type="button">Place Order</button>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section id="receipt" class="card receipt hidden">
+      <h2>Order Confirmed</h2>
+      <p>Order Number: <strong id="orderNumber"></strong></p>
+      <p>Bank Account: <strong>{{ account_name }} - {{ bank_account }}</strong></p>
+      <p>Please scan and pay:</p>
+      <img id="qrImage" alt="Payment QR code" />
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
